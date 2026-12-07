@@ -475,9 +475,11 @@ class YfData(metaclass=SingletonMeta):
             False : This is not cookie-consent page
         """
         try:
-            return urlsplit(response_url).hostname and urlsplit(
-                response_url
-            ).hostname.endswith("consent.yahoo.com")
+            host = urlsplit(response_url).hostname
+            if not host:
+                return False
+            host = host.lower()
+            return host == "consent.yahoo.com" or host.endswith(".consent.yahoo.com")
         except Exception:
             return False
 
